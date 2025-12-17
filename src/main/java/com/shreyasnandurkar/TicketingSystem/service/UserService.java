@@ -27,7 +27,7 @@ public class UserService {
             throw new RuntimeException("Email already registered");
         }
 
-        String encodedPassword = passwordEncoder.encode(dto.getPasswUser ord());
+        String encodedPassword = passwordEncoder.encode(dto.getPassword());
 
         User user = User.builder()
                 .username(dto.getUsername())
