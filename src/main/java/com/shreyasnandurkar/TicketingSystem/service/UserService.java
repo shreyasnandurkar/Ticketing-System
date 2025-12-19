@@ -31,7 +31,7 @@ public class UserService {
 
         User user = User.builder()
                 .username(dto.getUsername())
-                .password(dto.getPassword())
+                .password(encodedPassword)
                 .email(dto.getEmail())
                 .role(Role.USER)
                 .build();
