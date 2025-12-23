@@ -18,7 +18,7 @@ import java.util.function.Function;
 public class JwtUtil {
 
     @Value("${SECRET}")
-    private static String SECRET_KEY;
+    private String SECRET_KEY;
 
     public String generateToken(String username){
         Map<String, Object> claim = new HashMap<>();
