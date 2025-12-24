@@ -1,6 +1,6 @@
 package com.shreyasnandurkar.TicketingSystem.entity;
 
-public enum TickerStatus {
+public enum TicketStatus {
     OPEN,
     IN_PROGRESS,
     RESOLVED,
