@@ -10,8 +10,6 @@ import com.shreyasnandurkar.TicketingSystem.repository.TicketRepository;
 import com.shreyasnandurkar.TicketingSystem.repository.UserRepository;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
