@@ -30,7 +30,7 @@ public class Ticket {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TickerStatus status;
+    private TicketStatus status;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -42,6 +42,10 @@ public class Ticket {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assignee_id")
+    private User assignee;
 
     @PrePersist
     private void prePersist(){
