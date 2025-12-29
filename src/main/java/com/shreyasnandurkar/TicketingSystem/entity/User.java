@@ -2,13 +2,12 @@ package com.shreyasnandurkar.TicketingSystem.entity;
 
 import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.id.uuid.UuidGenerator;
 
 import java.util.UUID;
 
@@ -33,6 +32,7 @@ public class User {
 
     @Column(unique = true, nullable = false)
     @NotBlank(message = "Email cannot be blank")
+    @Email(message = "Invalid email format")
     private String email;
 
     @Enumerated(EnumType.STRING)
