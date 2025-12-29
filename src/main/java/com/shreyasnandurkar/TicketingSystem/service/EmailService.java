@@ -1,6 +1,4 @@
 package com.shreyasnandurkar.TicketingSystem.service;
-
-import org.apache.logging.log4j.message.SimpleMessage;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
