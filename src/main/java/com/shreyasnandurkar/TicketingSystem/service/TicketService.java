@@ -8,7 +8,9 @@ import com.shreyasnandurkar.TicketingSystem.entity.User;
 import com.shreyasnandurkar.TicketingSystem.event.TicketCreatedEvent;
 import com.shreyasnandurkar.TicketingSystem.repository.TicketRepository;
 import com.shreyasnandurkar.TicketingSystem.repository.UserRepository;
+import com.shreyasnandurkar.TicketingSystem.specification.TicketSpecification;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -92,5 +94,17 @@ public class TicketService {
         ticket.setAssignee(agent);
         ticket.setStatus(TicketStatus.IN_PROGRESS);
         return ticketRepository.save(ticket);
+    }
+
+    public List<Ticket> searchTickets(String status, String priority, String keyword) throws Exception {
+        String name = Objects.requireNonNull(SecurityContextHolder.getContext().getAuthentication()).getName();
+        User currentUser = userRepository.findByUsername(name).orElseThrow(() -> new Exception("User not found " +
+                "with username: " + name));
+        UUID userIdFilter = null;
+        if (currentUser.getRole() == Role.USER) {
+            userIdFilter = currentUser.getId();
+        }
+        Specification<Ticket> spec = TicketSpecification.getTicketsByFilters(status, priority, keyword, userIdFilter);
+        return ticketRepository.findAll(spec);
     }
 }

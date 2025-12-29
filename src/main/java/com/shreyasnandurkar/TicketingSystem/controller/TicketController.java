@@ -44,4 +44,20 @@ public class TicketController {
     public ResponseEntity<Ticket>claimTicket(@PathVariable UUID ticketId){
         return ResponseEntity.ok(ticketService.claimTicket(ticketId));
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Ticket>> searchTickets(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String priority,
+            @RequestParam(required = false) String keyword
+    ) throws Exception {
+        // Delegate purely to Service
+        List<Ticket> results = ticketService.searchTickets(
+                status,
+                priority,
+                keyword
+        );
+
+        return ResponseEntity.ok(results);
+    }
 }
