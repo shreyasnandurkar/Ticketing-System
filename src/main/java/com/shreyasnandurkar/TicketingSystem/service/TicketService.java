@@ -5,8 +5,10 @@ import com.shreyasnandurkar.TicketingSystem.entity.Role;
 import com.shreyasnandurkar.TicketingSystem.entity.TicketStatus;
 import com.shreyasnandurkar.TicketingSystem.entity.Ticket;
 import com.shreyasnandurkar.TicketingSystem.entity.User;
+import com.shreyasnandurkar.TicketingSystem.event.TicketCreatedEvent;
 import com.shreyasnandurkar.TicketingSystem.repository.TicketRepository;
 import com.shreyasnandurkar.TicketingSystem.repository.UserRepository;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -19,10 +21,12 @@ import java.util.UUID;
 public class TicketService {
     private final TicketRepository ticketRepository;
     private final UserRepository userRepository;
+    private final ApplicationEventPublisher eventPublisher;
 
-    public TicketService(TicketRepository ticketRepository, UserRepository userRepository) {
+    public TicketService(TicketRepository ticketRepository, UserRepository userRepository, ApplicationEventPublisher eventPublisher) {
         this.ticketRepository = ticketRepository;
         this.userRepository = userRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     public Ticket createTicket(TicketRequestDto dto){
@@ -40,7 +44,10 @@ public class TicketService {
                 .user(user)
                 .build();
 
-        return ticketRepository.save(ticket);
+        Ticket savedTicket = ticketRepository.save(ticket);
+
+        eventPublisher.publishEvent(new TicketCreatedEvent(this,savedTicket));
+        return savedTicket;
     }
 
     public List<Ticket> getAllTickets() throws Exception {
