@@ -8,6 +8,8 @@ import com.shreyasnandurkar.TicketingSystem.entity.User;
 import com.shreyasnandurkar.TicketingSystem.repository.CommentRepository;
 import com.shreyasnandurkar.TicketingSystem.repository.TicketRepository;
 import com.shreyasnandurkar.TicketingSystem.repository.UserRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -16,6 +18,7 @@ import java.util.UUID;
 
 @Service
 public class CommentService {
+    private static final Logger log = LoggerFactory.getLogger(CommentService.class);
 
     private final CommentRepository commentRepository;
     private final TicketRepository ticketRepository;
@@ -33,12 +36,7 @@ public class CommentService {
 
         Ticket ticket = ticketRepository.findById(ticketId).orElseThrow(() -> new RuntimeException("Ticket not found"));
 
-        boolean isOwner = ticket.getUser().getId().equals(user.getId());
-        boolean isAssignee = ticket.getAssignee() != null && ticket.getAssignee().getId().equals(user.getId());
-        boolean isAdmin = user.getRole() == Role.ADMIN;
-
-        if(!isOwner && !isAssignee && !isAdmin)throw new RuntimeException("You are not authorized to comment on this " +
-                "ticket");
+        authorizeCommentAccess(user, ticket);
 
         Comment comment = new Comment();
         comment.setText(dto.getText());
@@ -53,22 +51,29 @@ public class CommentService {
 
         Ticket ticket = ticketRepository.findById(ticketId).orElseThrow(() -> new RuntimeException("Ticket not found"));
 
-        System.out.println("JWT username = " +
-                SecurityContextHolder.getContext().getAuthentication().getName());
+        log.debug("JWT username = {}", username);
+        log.debug("DB user role = {}", user.getRole());
+        log.debug("Ticket owner = {}", ticket.getUser().getUsername());
+        log.debug("Ticket assignee = {}", ticket.getAssignee() != null ? ticket.getAssignee().getUsername() : "none");
 
-        System.out.println("DB user role = " + user.getRole());
-        System.out.println("Ticket owner = " + ticket.getUser().getUsername());
-        System.out.println("Ticket assignee = " +
-                (ticket.getAssignee() != null ? ticket.getAssignee().getUsername() : "none"));
-
-
-        boolean isOwner = ticket.getUser().getId().equals(user.getId());
-        boolean isAssignee = ticket.getAssignee() != null && ticket.getAssignee().getId().equals(user.getId());
-        boolean isAdmin = user.getRole() == Role.ADMIN;
-
-        if(!isOwner && !isAssignee && !isAdmin)throw new RuntimeException("You are not authorized to comment on this " +
-                "ticket");
-
+        authorizeCommentAccess(user, ticket);
         return commentRepository.findByTicket(ticket);
     }
+
+    private void authorizeCommentAccess(User user, Ticket ticket) {
+        boolean isOwner = ticket.getUser().getId().equals(user.getId());
+        boolean isAssignee = ticket.getAssignee() != null
+                && ticket.getAssignee().getId().equals(user.getId());
+        boolean isAdmin = user.getRole() == Role.ADMIN;
+
+        if (!isOwner && !isAssignee && !isAdmin) {
+            log.warn(
+                    "Unauthorized comment access attempt: user={}, ticketId={}",
+                    user.getUsername(),
+                    ticket.getTicketId()
+            );
+            throw new RuntimeException("You are not authorized to comment on this ticket");
+        }
+    }
+
 }
