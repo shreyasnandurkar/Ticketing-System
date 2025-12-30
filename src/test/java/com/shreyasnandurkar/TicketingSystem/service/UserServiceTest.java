@@ -111,7 +111,7 @@ public class UserServiceTest {
 
     @Test
     void updateUserRole_throwsIfUserNotFound() {
-        UUID id = UUID.randomUUID();
+        UUID id = UuidCreator.getTimeOrderedEpoch();
         when(userRepository.findById(id)).thenReturn(Optional.empty());
 
         assertThrows(RuntimeException.class,
