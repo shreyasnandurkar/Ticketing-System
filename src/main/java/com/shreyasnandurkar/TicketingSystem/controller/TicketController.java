@@ -51,7 +51,6 @@ public class TicketController {
             @RequestParam(required = false) String priority,
             @RequestParam(required = false) String keyword
     ) throws Exception {
-        // Delegate purely to Service
         List<Ticket> results = ticketService.searchTickets(
                 status,
                 priority,
