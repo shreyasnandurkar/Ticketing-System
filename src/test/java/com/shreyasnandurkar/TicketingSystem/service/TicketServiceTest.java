@@ -69,12 +69,12 @@ public class TicketServiceTest {
 
         TicketRequestDto dto = new TicketRequestDto("Login Issue", "My laptop is not logging in", Priority.HIGH);
 
-        when(userRepository.findByUsername("Alice")).thenReturn(Optional.of(user));
+        when(userRepository.findByUsername("alice")).thenReturn(Optional.of(user));
         when(ticketRepository.save(any(Ticket.class))).thenAnswer(inv -> inv.getArgument(0));
 
         Ticket ticket = ticketService.createTicket(dto);
 
-        assertEquals("Login issue", ticket.getTitle());
+        assertEquals("Login Issue", ticket.getTitle());
         assertEquals(TicketStatus.OPEN, ticket.getStatus());
         assertEquals(user, ticket.getUser());
 
