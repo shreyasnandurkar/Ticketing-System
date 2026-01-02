@@ -2,7 +2,7 @@ package com.shreyasnandurkar.TicketingSystem.service;
 
 import com.shreyasnandurkar.TicketingSystem.entity.User;
 import com.shreyasnandurkar.TicketingSystem.repository.UserRepository;
-import org.jetbrains.annotations.NotNull;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.Collections;
 import java.util.Optional;
 
+@SuppressWarnings("NullableProblems")
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
 
